@@ -724,13 +724,19 @@ _
 </details>
 
 #### Registro do Ciclo 12 — 11/11
-1. **Desafio do ciclo (em 1 frase):** _…_
-2. **O que implementei (commits / arquivos / links):** _…_
-3. **Objeto(s) de conhecimento mobilizado(s):** _…_
-4. **Desvio ou erro encontrado + causa técnica:** _…_
-5. **Decisão de ajuste + fonte:** _…_
-6. **Feedback recebido e o que mudei:** _…_
-7. **Próximo passo:** _…_
+1. **Desafio do ciclo (em 1 frase):** _Refatorar o código completo do Catálogo de Jogos aplicando boas práticas de legibilidade, remoção de duplicação e validação exaustiva de casos de borda.
+_
+2. **O que implementei (commits / arquivos / links):** _Padronização de nomes de variáveis e funções (`snake_case`), extração de funções de validação reutilizáveis, remoção de código morto e bateria final de testes no `main.py` (commit: `docs(logbook): registro do ciclo 12`).
+_
+3. **Objeto(s) de conhecimento mobilizado(s):** _Refatoração, qualidade de código (PEP 8 — nomenclatura e indentação), princípio DRY (*Don't Repeat Yourself*) e testes de caixa-preta (casos mínimos, máximos, vazios e inválidos).
+_
+4. **Desvio ou erro encontrado + causa técnica:** _Desvio ou erro encontrado + causa técnica:** Código duplicado na validação de `ano` e `nota` entre as funções `cadastrar_jogo()` e `atualizar_jogo()`, aumentando o risco de inconsistência nas regras de negócio. Causa técnica: escrita sequencial inicial sem abstração de sub-rotinas comuns.
+_
+5. **Decisão de ajuste + fonte:** _Centralizar as regras de validação em funções dedicadas (`validar_ano()` e `validar_nota()`) chamadas tanto na criação quanto na edição, garantindo ponto único de manutenção. Fonte: Guia de Estilo Python PEP 8 (`peps.python.org/pep-0008/`) e DOWNEY, Allen B. *Pense em Python* (Capítulo 4 — Projeto de Interface)._
+6. **Feedback recebido e o que mudei:** _ Na revisão por pares nº 2, confirmou-se que o CRUD resistiu a todos os casos de borda (títulos com apenas espaços, notas decimais com ponto, anos limites `1970` e `2026` e exclusão em lista vazia).
+_
+7. **Próximo passo:** _Concluir o Campo 07 (Evolução Conceitual), atualizar o Painel de Acompanhamento e realizar o commit final do Grupo 3.
+_
 
 ### 🧩 CAMPO 05 — Registro de Revisão por Pares (revisão nº 2)
 
@@ -755,34 +761,37 @@ _
 
 | RECURSO | QTDE PLANEJADA | QTDE UTILIZADA | VARIAÇÃO | JUSTIFICATIVA TÉCNICA |
 |---|---|---|---|---|
-| _…_ | _…_ | _…_ | _…_ | _…_ |
-| _…_ | _…_ | _…_ | _…_ | _…_ |
+| _ Bateria de casos de teste de borda (mínimo, máximo, vazio, tipo errado) _ | _10 casos_ | _12 casos _ | _+2 casos_ | _Inclusão de testes de atualização após exclusão do último item da lista._ |
+| _Funções auditadas no código do colega |_ | _5 funções_ | _ 6 funções_ | _+1 função _ | _Inclusão de função auxiliar de exibição de menu._ |
 | _…_ | _…_ | _…_ | _…_ | _…_ |
 
 **5c. CONTROLE DE QUALIDADE:**
-- **Critério ou norma técnica:** _…_
-- **A solução atende?** ☐ Sim ☐ Parcialmente ☐ Não
+- **Critério ou norma técnica:** _Resistência a casos de borda (entradas vazias, limites numéricos, tipos incorretos), modularização em funções e aderência às boas práticas PEP 8._
+- **A solução atende?** x Sim ☐ Parcialmente ☐ Não
 
 **5d. GESTÃO DE RISCOS:**
-- **Risco:** _…_
-- **Estratégia de mitigação:** _…_
+- **Risco:** _Regressão de funcionalidades já prontas (ex.: exclusão quebrar após refatoração para funções).
+_
+- **Estratégia de mitigação:** _Executar testes de regressão em sequência completa (Cadastrar 2 itens → Listar → Excluir o 1º → Atualizar o restante → Listar novamente).
+_
 
 **5e. RASTREABILIDADE DAS DECISÕES TÉCNICAS — COM VÍNCULO AO CONTEÚDO:**
 
 | DATA | DECISÃO TÉCNICA | RESP. | OBJETO DE CONHECIMENTO MOBILIZADO | FUNDAMENTAÇÃO / REFERÊNCIA |
 |---|---|---|---|---|
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
+| 11/11/26 | _Aprovar o tratamento de exceções `ValueError` implementado após a Revisão nº 1 _ | _Revisor_ | _Tratamento de exceções e robustez de fluxo _ | _Documentação Oficial do Python (`Errors and Exceptions`)_ |
+| 11/11/26 | _Recomendar separação entre funções de interface (`print`/`input`) e manipulação da lista _ | _Revisor_ | _Modularização, coesão e responsabilidade única de funções_ | _Guia de Estilo Python PEP 8 (`peps.python.org/pep-0008/`)_ |
+| 11/11/26 | _Sugerir padronização de identificadores em `snake_case` e eliminação de variáveis globais_ | _Revisor_ | _Escopo de variáveis e convenções de estilo PEP 8_ | _…_ |
+| 11/11/26 | _ Validar ausência de dependência de bibliotecas externas para portabilidade_ | _ Revisor_ | _Biblioteca padrão e portabilidade de algoritmos_ | _Especificação do Protocolo AFP 2026.2 _ |
+| 11/11/26 | _…_ | _…_ | _…_ | _…_ |
 
 ### 🧩 CAMPO 07 — Evolução conceitual
 *AV Qualis — Grupo 3 | Individual | Quinta 26/11, 23h59*
 
 *Evidência rastreável de aprendizagem entre o início e o encerramento do ciclo AFP.*
 
-**7a. O que eu pensava no início do ciclo (com base no Campo 01 — registrar a hipótese inicial e os objetos de conhecimento que achava conhecer):**
+**7a. O que eu pensava no início do ciclo (com base no Campo 01 — registrar a hipótese inicial e os objetos de conhecimento que achava conhecer):*No início do ciclo (Campo 01), eu acreditava que dominar a sintaxe básica de variáveis, comandos `input()`/`print()` e condicionais `if/else` seria suficiente para construir o CRUD do Catálogo de Jogos. Minha hipótese inicial era de que as falhas ocorreriam apenas por erros simples de digitação de código, sem perceber o impacto da tipagem dinâmica nas entradas do usuário, da indexação baseada em zero nas listas e da necessidade de estruturar os dados em dicionários e funções modulares.
+*
 
 > _…_
 
@@ -790,24 +799,29 @@ _
 
 | OBJETO DE CONHECIMENTO | O QUE EU NÃO DOMINAVA | O QUE APRENDI E CONSIGO DEMONSTRAR | EVIDÊNCIA (campo do Logbook onde aparece) |
 |---|---|---|---|
-| _…_ | _…_ | _…_ | _…_ |
-| _…_ | _…_ | _…_ | _…_ |
+| _Tipagem e Tratamento de Exceções_(`try/except`) | _Não sabia que `input()` sempre retorna `str` e que falhas na conversão `int()`/`float()` encerram o programa com `ValueError`._ | _Aprendi a converter tipos explicitamente (*type casting*), higienizar strings com `.strip()` e capturar `ValueError` combinando operadores relacionais e lógicos para validar regras de domínio. _ | _Campo 03 (3a), Ciclo 05 e Checkpoint (Q1)._ |
+| _Estruturas de Dados Compostas (`list` + `dict`)_ | _Não sabia como agrupar múltiplos atributos de um mesmo jogo nem como relacionar a numeração exibida na tela aos índices da lista._ | _Aprendi a modelar cada registro como um dicionário (`{"titulo", "ano", "nota"}`) dentro de uma lista mutável, convertendo índices (`indice - 1`), validando limites (`0 <= idx < len`) e usando `.append()` e `.pop()`. _ | _…_ |
 | _…_ | _…_ | _…_ | _…_ |
 
 **7c. Conceitos que precisei corrigir ao longo do ciclo — onde eu estava equivocado e o que o corrigiu (Fechamento Teórico, pesquisa, Peer Review, arguição):**
 
-1. **Equívoco:** _…_ — **Correção:** _…_
+1. **Equívoco:** _Acreditar que usar `break` dentro de uma validação de erro faria o programa voltar para o início do menu principal `while True`_ — **Correção:** _`break` encerra completamente o laço de repetição; o comando correto para interromper a iteração atual e retornar ao topo do menu é `continue`.
+_
    **O que corrigiu:** _…_
-2. **Equívoco:** _…_ — **Correção:** _…_
-   **O que corrigiu:** _…_
+2. **Equívoco:** _…_ — **Correção:** _…Testes práticos no VS Code, leitura da Documentação Oficial do Python (*break and continue Statements*) e devolutiva da P1 registrada no Ciclo 06.
+_
+   **O que corrigiu:** _Pesquisa no livro *Pense em Python* (Cap. 10), implementação das validações no Ciclo 09 e revisão por pares (Campo 05).
+_
 
 **7d. Transferência — como este aprendizado se aplica a um contexto diferente do problema trabalhado (ao menos 1 exemplo concreto da área de formação):**
+A arquitetura de lista de dicionários aliada à validação de tipos, tratamento de exceções e modularização pode ser transferida diretamente para um **sistema de gestão de chamados de suporte técnico (Help Desk)** ou **controle de estoque hospitalar/farmacêutico**. Em um sistema de chamados, por exemplo, cada ticket seria um dicionário contendo chaves estruturadas (`id`, `solicitante`, `prioridade`, `status`), armazenado em uma coleção dinâmica onde funções modulares validam níveis válidos de prioridade (evitando valores fora de domínio), impedem a exclusão de chamados inexistentes por checagem de limites e garantem que o sistema opere continuamente sem interrupções diante de falhas de preenchimento do operador.
+
 
 > _…_
 
 **7e. Avaliação honesta do próprio percurso — o que ainda não domino e preciso aprofundar após este ciclo:**
 
-> _…_
+> _Embora hoje eu domine a construção de um CRUD estruturado em memória com listas, dicionários e funções, reconheço que ainda preciso aprofundar três frentes técnicas: (1) **persistência de dados** em arquivos estruturados (`JSON`/`CSV`) e bancos de dados relacionais (SQL), para que os registros não se percam ao fechar o terminal; (2) **Programação Orientada a Objetos (POO)**, substituindo dicionários genéricos por classes (`class Jogo`) com métodos próprios de validação; e (3) **testes automatizados** com `unittest` ou `pytest` para validar regras de negócio sem depender apenas de testes manuais no console._
 
 ---
 
