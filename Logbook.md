@@ -562,13 +562,18 @@ _
 </details>
 
 #### Registro do Ciclo 09 — 21/10
-1. **Desafio do ciclo (em 1 frase):** _…_
-2. **O que implementei (commits / arquivos / links):** _…_
-3. **Objeto(s) de conhecimento mobilizado(s):** _…_
-4. **Desvio ou erro encontrado + causa técnica:** _…_
-5. **Decisão de ajuste + fonte:** _…_
-6. **Feedback recebido e o que mudei:** _…_
-7. **Próximo passo:** _…_
+1. **Desafio do ciclo (em 1 frase):** _Completar o ciclo CRUD implementando as operações de atualização (Update) e exclusão (Delete) com validação de índices existentes no Catálogo de Jogos._
+2. **O que implementei (commits / arquivos / links):** _Opções `3` (atualizar atributos do dicionário na lista) e `4` (remover registro com `.pop(indice)`) no `main.py` (commit: `docs(logbook)_
+3. **Objeto(s) de conhecimento mobilizado(s):** _Mutação de estruturas compostas (`list` de `dict`), métodos de remoção (`.pop()`), indexação base zero e validação de limites (`len()`).
+_
+4. **Desvio ou erro encontrado + causa técnica:** _ Ao tentar excluir ou editar digitando um número maior que o total de jogos ou `0`, ocorria `IndexError` ou alteração do último item da lista (indexação negativa `-1` em Python). Causa técnica: ausência de validação explícita `indice < 0 or indice >= len(catalogo)` antes de acessar a lista.
+_
+5. **Decisão de ajuste + fonte:** _Bloquear qualquer índice fora da faixa válida antes de executar a alteração ou o `.pop(indice)` e nunca remover itens dentro de um laço `for` de iteração. Fonte: Documentação Oficial do Python (`docs.python.org/pt-br/3/tutorial/datastructures.html` — Mais sobre listas).
+_
+6. **Feedback recebido e o que mudei:** _Na revisão por pares nº 1, recebi feedback para exibir a listagem numerada automaticamente antes de pedir o índice de exclusão/edição, evitando que o usuário precise memorizar posições.
+_
+7. **Próximo passo:** _ Refatorar o código monolítico em funções modulares (`def`) no Ciclo 10.
+_
 
 ### 🧩 CAMPO 05 — Registro de Revisão por Pares
 *Adaptação do **Logbook do Time** (Apêndice C) para o CRUD individual. Documento atualizado pelo **revisor**. Cada decisão técnica relevante deve ter associado o objeto de conhecimento correspondente.*
@@ -601,9 +606,9 @@ _
 
 | RECURSO | QTDE PLANEJADA | QTDE UTILIZADA | VARIAÇÃO | JUSTIFICATIVA TÉCNICA |
 |---|---|---|---|---|
-| _…_ | _…_ | _…_ | _…_ | _…_ |
-| _…_ | _…_ | _…_ | _…_ | _…_ |
-| _…_ | _…_ | _…_ | _…_ | _…_ |
+| _Casos de teste de entrada inválida_ | _6 casos_ | _8 casos_ | _2+casos_ | _…_ |
+| _Operações do ciclo CRUD testadas (Create, Read, Update, Delete) _ | _ 4 operações_ | _4 operações _ | _0_ | _Cobertura completa de todas as rotas do menu principal._ |
+| _ Arquivos de código inspecionados_ (`main.py`)| _ 1 arquivo _ | _ 1 arquivo _ | _0 _ | _…_ |
 
 **5c. CONTROLE DE QUALIDADE:**
 - **Critério ou norma técnica:** _…_
@@ -617,11 +622,11 @@ _
 
 | DATA | DECISÃO TÉCNICA | RESP. | OBJETO DE CONHECIMENTO MOBILIZADO | FUNDAMENTAÇÃO / REFERÊNCIA |
 |---|---|---|---|---|
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
+| _21/10/26_ | _Recomendar envolvimento das conversões `int()`/`float()` em blocos `try/except ValueError`_ | _Revisor _ | _Tratamento de exceções e conversão explícita de tipos (*type casting*) _ | _Documentação Oficial do Python (`docs.python.org/pt-br/3/tutorial/errors.html`)_ |
+| 21/10/26_ | _Sugerir validação de faixa de índice (`0 <= idx < len(lista)`) antes do `.pop()`_ | _Revisor_ | _Indexação de listas e operadores relacionais/lógicos _ | _…_ |
+| _21/10/26_ | _Recomendar uso de `.strip()` antes de testar strings vazias no cadastro _ | _Revisor_ | _Manipulação e métodos nativos de `str`_ | _Documentação Oficial do Python (`str.strip`)_ |
+| _21/10/26_ | _ Sugerir substituição de `break` por `continue` nos fluxos de erro dentro do menu | Revisor _ | _Controle de fluxo em laços de repetição (`while`) | DOWNEY, Allen B. *Pense em Python* (Cap. 7 — Iteração)_ | _…_ | _…_ |
+| _21/10/26_ | _Orientar exibição da lista numerada antes da operação de exclusão/edição _ | _Revisor_ | _…_ | _…_ |
 
 > **IMPORTANTE:** Decisão registrada sem objeto de conhecimento associado e sem referência é considerada **não rastreável** e não conta para a avaliação formativa. O vínculo entre processo e conteúdo é obrigatório em todas as decisões relevantes.
 
