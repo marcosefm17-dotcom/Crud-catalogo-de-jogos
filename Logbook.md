@@ -642,13 +642,17 @@ _
 </details>
 
 #### Registro do Ciclo 10 — 28/10
-1. **Desafio do ciclo (em 1 frase):** _…_
-2. **O que implementei (commits / arquivos / links):** _…_
-3. **Objeto(s) de conhecimento mobilizado(s):** _…_
-4. **Desvio ou erro encontrado + causa técnica:** _…_
-5. **Decisão de ajuste + fonte:** _…_
-6. **Feedback recebido e o que mudei:** _…_
-7. **Próximo passo:** _…_
+1. **Desafio do ciclo (em 1 frase):** _Modularizar o CRUD monolítico do Catálogo de Jogos em funções específicas com responsabilidades únicas (`cadastrar`, `listar`, `atualizar`, `excluir`, `menu`).
+_
+2. **O que implementei (commits / arquivos / links):** _Definição das funções `cadastrar_jogo(catalogo)`, `listar_jogos(catalogo)`, `atualizar_jogo(catalogo)`, `excluir_jogo(catalogo)` e `exibir_menu()` no `main.py` (commit: `docs(logbook)_
+3. **Objeto(s) de conhecimento mobilizado(s):** _Modularização, definição e chamada de funções (`def`), passagem de parâmetros por referência (lista mutável), retorno de valores (`return`) e escopo local vs. global.
+_
+4. **Desvio ou erro encontrado + causa técnica:** _Erro `UnboundLocalError` ao tentar reatribuir uma variável de controle dentro de uma função e retorno `None` ao esquecer `return` na função de leitura da opção do menu. Causa técnica: desconhecimento sobre escopo local de variáveis em Python e retorno implícito `None` em funções sem `return`.
+_
+5. **Decisão de ajuste + fonte:** _Passar a lista `catalogo` explicitamente como parâmetro para cada função (evitando variáveis globais soltas) e explicitar `return opcao` na função de menu. Fonte: DOWNEY, Allen B. *Pense em Python* (Capítulo 3 — Funções) e Documentação Oficial do Python (`Definindo Funções`)._
+6. **Feedback recebido e o que mudei:** _Durante a revisão em pares, apontou-se que a função `atualizar_jogo()` estava extensa por repetir a lógica de validação de ano e nota; extraí funções auxiliares de validação (`ler_ano()`, `ler_nota()`) para eliminar duplicação.
+_
+7. **Próximo passo:** _ Aplicar e testar uma rotina recursiva no projeto durante o Ciclo 11._
 
 ## 🔵 CICLO 11 — 04/11 — Recursividade
 
@@ -664,35 +668,45 @@ _
 </details>
 
 #### Registro do Ciclo 11 — 04/11
-1. **Desafio do ciclo (em 1 frase):** _…_
-2. **O que implementei (commits / arquivos / links):** _…_
-3. **Objeto(s) de conhecimento mobilizado(s):** _…_
-4. **Desvio ou erro encontrado + causa técnica:** _…_
-5. **Decisão de ajuste + fonte:** _…_
-6. **Feedback recebido e o que mudei:** _…_
-7. **Próximo passo:** _…_
+1. **Desafio do ciclo (em 1 frase):** _):** Implementar uma rotina recursiva controlada no Catálogo de Jogos aplicando caso base e chamada recursiva sobre a pilha de execução.
+_
+2. **O que implementei (commits / arquivos / links):** _Função recursiva `buscar_jogo_recursivo(catalogo, termo, indice=0)` para pesquisar títulos no catálogo e validação recursiva de entrada numérica no `main.py` (commit: `docs(logbook)_
+3. **Objeto(s) de conhecimento mobilizado(s):** _ecursividade, caso base (condição de parada), passo recursivo (redução do problema) e pilha de chamadas (*call stack*).
+_
+4. **Desvio ou erro encontrado + causa técnica:** _durante os testes de busca. Causa técnica: esquecimento de incrementar o parâmetro `indice + 1` na chamada recursiva, fazendo a função chamar a si mesma infinitamente com `indice = 0`.
+_
+5. **Decisão de ajuste + fonte:** _Definir dois casos base explícitos (`if indice >= len(catalogo): return -1` e `if termo.lower() in catalogo[indice]["titulo"].lower(): return indice`) e garantir o avanço do estado com `return buscar_jogo_recursivo(catalogo, termo, indice + 1)`. Fonte: DOWNEY, Allen B. *Pense em Python* (Capítulo 5 — Recursividade).
+_
+6. **Feedback recebido e o que mudei:** _Compreendi que, embora a recursividade funcione bem para buscas didáticas em listas pequenas, em Python (sem otimização de cauda e com limite padrão de 1000 chamadas) o laço `for` iterativo é mais seguro para coleções grandes.
+_
+7. **Próximo passo:** _Realizar a refatoração final, limpeza de código e preparação para a Defesa Técnica no Ciclo 12._
 
 ### 🧩 CAMPO 06 — Próximos passos para a defesa
 *AV Qualis — Grupo 3 | Individual | Quinta 26/11, 23h59*
 
 **6a. Decisão técnica que defendo com plena autonomia — o que aprendi que é exclusivamente meu e não consigo transferir para nenhum colega:**
 
-> _…_
+> _Defendo com plena autonomia a decisão de estruturar o Catálogo de Jogos como uma **lista dinâmica de dicionários (`list` of `dict`)** combinada com higienização prévia (`.strip()`), tratamento de exceções (`try/except ValueError`) e conversão aritmética explícita de índices (`indice - 1`) com checagem de limites (`0 <= indice < len(catalogo)`). Diferente de abordagens rígidas com variáveis soltas ou limites fixos de cadastro, essa arquitetura garante escalabilidade em memória, acesso semântico pelos nomes das chaves (`"titulo"`, `"ano"`, `"nota"`) e proteção total contra encerramentos inesperados por erro de digitação.
+_
 
 **6b. Lacuna técnica e plano de ação para saná-la:**
 
-- **Lacuna:** _…_
-- **Plano de ação (passos e datas):** _…_
+- **Lacuna:** _Ausência de persistência de dados em disco (os registros do catálogo são perdidos da memória RAM ao encerrar o programa) e necessidade de permitir atualização parcial de campos sem exigir redigitação completa.
+_
+- **Plano de ação (passos e datas):** _Estudar manipulação de arquivos e o módulo nativo `json` (`json.dump` e `json.load`) na documentação oficial do Python (até 02/12); (2) Implementar funções `salvar_catalogo()` e `carregar_catalogo()` em arquivo `.json` e permitir que `Enter` vazio na atualização mantenha o valor atual da chave no dicionário _
 
 **6c. Pergunta que a banca pode fazer — com resposta fundamentada (mínimo 5 linhas):**
 
-- **Pergunta:** _…_
+- **Pergunta:** _Por que você optou por modelar o Catálogo de Jogos como uma lista de dicionários em vez de usar listas paralelas (uma lista para títulos, outra para anos e outra para notas), e qual impacto técnico essa escolha traz nas operações de atualização e exclusão?
+_
 - **Resposta:**
 
-> _…_
+> _ Escolhi uma lista de dicionários porque ela mantém a **integridade referencial** de cada registro em uma única unidade coesa na memória. Se utilizássemos três listas paralelas, qualquer falha de sincronia durante uma inserção ou remoção com `.pop(indice)` desalinharia os índices entre título, ano e nota, corrompendo permanentemente os dados dos jogos seguintes. Com cada jogo encapsulado em um dicionário (`{"titulo": ..., "ano": ..., "nota": ...}`), basta localizar ou remover um único elemento da lista externa `catalogo` para que todos os seus atributos sejam criados, editados por chave ou excluídos atomicamente. Além disso, o acesso por chave nomeada torna o código autodocumentado e elimina a dependência de posições mágicas.
+_
 
-**Objeto de conhecimento mobilizado:** _…_
-**Fonte:** _…_
+**Objeto de conhecimento mobilizado:** _Estruturas de dados compostas (`list` e `dict`), integridade de registros, indexação e mutabilidade.
+
+**Fonte:** _**Fonte:** DOWNEY, Allen B. *Pense em Python* (Capítulos 10 e 11 — Listas e Dicionários) e Documentação Oficial do Python (`docs.python.org`).__
 
 ## 🔵 CICLO 12 — 11/11 — Refatoração e qualidade de código
 
